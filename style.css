@@ -190,8 +190,8 @@ body {
 
 /* UNIFORMITÀ TITOLI TESI / TOPICS */
 /* Aggiungiamo :not(.alert) così non sovrascrive il rosso */
-.details p:not(.mentor):not(.alert),
-.project-card p:not(.mentor):not(.alert) {
+.details p:not(.mentor):not(.alert):not(.next-position),
+.project-card p:not(.mentor):not(.alert):not(.next-position) {
     font-size: 0.9rem !important;
     font-style: italic !important;
     color: #555 !important;
@@ -200,6 +200,14 @@ body {
 }
 
 /* Stile per gli avvisi Job Market - Ora vincerà lui */
+/* Posizione successiva di un ex studente (es. postdoc) */
+.next-position {
+    font-size: 0.85rem;
+    color: var(--accent-green);
+    font-weight: 500;
+    margin-top: 8px;
+}
+
 .alert {
     color: #b31b1b !important;
     font-weight: 700 !important;
@@ -949,10 +957,62 @@ footer {
 }
 
 /* UNIFORMITÀ TITOLI TESI / TOPICS */
-.details p:not(.mentor),
-.project-card p:not(.mentor) {
+.details p:not(.mentor):not(.alert):not(.next-position),
+.project-card p:not(.mentor):not(.alert):not(.next-position) {
     font-size: 0.9rem !important;
     font-style: italic !important;
     color: #555 !important;
     line-height: 1.4;
+}
+
+
+/* --- LAYOUT COMPATTO: pagine Teaching, Mentoring e Curriculum (<main class="content compact">) --- */
+.compact .project-card {
+    padding: 14px 18px !important;
+    margin-bottom: 14px !important;
+}
+.compact .project-header {
+    margin-bottom: 6px;
+}
+.compact .project-card h3 {
+    margin-bottom: 2px !important;
+    line-height: 1.3;
+}
+.compact .project-card p,
+.compact .details p {
+    line-height: 1.4;
+    margin-bottom: 4px !important;
+}
+.compact .project-card p:last-child,
+.compact .details p:last-child {
+    margin-bottom: 0 !important;
+}
+.compact .mentor,
+.compact .next-position,
+.compact .alert {
+    margin-top: 2px !important;
+}
+.compact .pub-buttons {
+    margin-top: 8px;
+}
+.compact .cv-item {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+}
+.compact .cv-item .details h3 {
+    margin-bottom: 1px;
+    line-height: 1.3;
+}
+.compact .awards-section {
+    margin-top: 28px;
+}
+.compact .awards-list li {
+    padding: 6px 0;
+    line-height: 1.4;
+}
+/* Curriculum: date di inizio e fine su una sola riga */
+.compact .cv-sections .cv-item .date {
+    flex: 0 0 auto;
+    width: 150px;
+    white-space: nowrap;
 }
